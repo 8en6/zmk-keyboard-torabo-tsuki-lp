@@ -1,4 +1,5 @@
 #include <behaviors.dtsi>
+#include <app-gesture.h>
 
 &sl {
     release-after-ms = <300>;
@@ -123,6 +124,21 @@
     };
 
     behaviors {
+
+        j_gesture: j_gesture {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&app_gesture_hold>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <125>;
+        };
+
+        app_gesture_hold: app_gesture_hold {
+            compatible = "zmk,behavior-app-gesture-hold";
+            #binding-cells = <1>;
+            display-name = "App Gesture Hold";
+        };
         // Z: normal Japanese typing first; hold 170 ms = Shift.
         z_shift: z_shift {
             compatible = "zmk,behavior-hold-tap";
@@ -222,7 +238,7 @@
             bindings = <
 &none      &none             &none         &none         &none       &none                                                      &none        &none  &none               &none                &none                &none
 &none      &lt_slow 5 Q      &kp W         &kp E         &kp R       &kp T                                                      &kp Y        &kp U  &kp I               &lt_slow 5 O         &kp P                &none
-&none      &a_alt_slow LALT A    &kp S         &kp D         &kp F       &kp G        &none                      &none              &kp H        &kp J  &lt_slow 4 K        &lt_slow 5 L         &a_alt_slow LALT MINUS   &none
+&none      &a_alt_slow LALT A    &kp S         &kp D         &kp F       &kp G        &none                      &none              &kp H        &j_gesture APP_GESTURE_IPAD J  &lt_slow 4 K        &lt_slow 5 L         &a_alt_slow LALT MINUS   &none
 &none      &z_shift 0 Z   &kp X         &kp C         &kp V       &kp B        &kp JP_LBRACKET            &kp JP_RBRACKET    &kp N        &kp M  &kp COMMA           &kp DOT              &slash_shift_fast LSHFT SLASH  &none
 &none      &kp LGUI          &kp LG(H)      &kp LEFT_ALT  &lt 2 LANG2  &lt 5 SPACE  &lt 4 LANG1                 &lt_bspc 7 BSPC    &lt 3 RET    &none  &none               &kp JP_CARET         &lt 6 ESC            &none
             >;
@@ -355,12 +371,11 @@
 };
 
 &pointing_listener {
-    /* 通常時のトラックボール操作速度（ポインタ移動速度）を調整 */
-input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 2 5>;
+    input-processors = <&app_gesture 1>, <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 2 5>;
 
     scroller {
         layers = <4>;
         /* スクロール速度を調整（例：感度を半分の 1/4 に落とす） */
-        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_snap>, <&torabo_horizontal_scroll_scaler 1 2>, <&torabo_scroll_inertia>, <&zip_scroll_scaler 1 4>;
+        input-processors = <&app_gesture 1>, <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_snap>, <&torabo_horizontal_scroll_scaler 1 2>, <&torabo_scroll_inertia>, <&zip_scroll_scaler 1 4>;
     };
 };

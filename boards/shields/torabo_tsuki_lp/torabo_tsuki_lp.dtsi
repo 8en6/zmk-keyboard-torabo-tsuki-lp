@@ -160,3 +160,11 @@
     kscan = <&kscan0>;
     transform = <&size_l_transform>;
 };
+
+/ {
+
+    app_gesture: app_gesture {
+        compatible = "zmk,input-processor-app-gesture";
+        #input-processor-cells = <1>;
+    };
+};

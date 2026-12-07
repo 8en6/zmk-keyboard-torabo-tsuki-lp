@@ -1,0 +1,3 @@
+description: Interpret trackball movement while the gesture key is held
+compatible: "zmk,input-processor-app-gesture"
+include: ip_one_param.yaml

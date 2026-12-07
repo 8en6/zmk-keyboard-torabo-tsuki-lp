@@ -1,0 +1,2 @@
+#define APP_GESTURE_WINDOWS 1
+#define APP_GESTURE_IPAD 2

@@ -1,0 +1,3 @@
+description: Hold the application gesture mode
+compatible: "zmk,behavior-app-gesture-hold"
+include: one_param.yaml
